@@ -1,0 +1,6 @@
+{
+  "name": "Luthers Eventos ERP & CRM",
+  "description": "Especificação funcional e sistema MVP interativo de gestão operacional, de clientes, fornecedores, contratos e pagamentos para a Luthers Eventos sob políticas da República de Angola.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

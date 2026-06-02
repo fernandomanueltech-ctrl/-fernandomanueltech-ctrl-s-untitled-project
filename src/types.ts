@@ -86,3 +86,26 @@ export interface Payment {
   receiptNumber?: string; // Comprovativo N.
   status: 'Pago' | 'Pendente' | 'Atrasado';
 }
+
+export interface AuditLog {
+  id: string;
+  timestamp: string;
+  user: string;
+  action: string;
+  entity: string;
+  details: string;
+  status: 'Sucesso' | 'Fracasso' | 'Alerta';
+  ip: string;
+}
+
+export interface BackupLog {
+  id: string;
+  timestamp: string;
+  type: 'Manual' | 'Agendado';
+  target: 'Local Storage' | 'Supabase' | 'Ambos';
+  sizeBytes: number;
+  recordCount: number;
+  fileName: string;
+  status: 'Sucesso' | 'Fracasso';
+}
+

@@ -9,7 +9,7 @@ export const initialClients: Client[] = [
   {
     id: "cli_1",
     name: "Kieza Luandina dos Santos",
-    nif: "5412893412",
+    nif: "005412893LA012",
     email: "kieza.santos@gmail.com",
     phone: "+244 923 456 789",
     address: "Urbanização Nova Vida, Bloco 12",
@@ -31,7 +31,7 @@ export const initialClients: Client[] = [
   {
     id: "cli_2",
     name: "Talatona Tech Solutions, Lda",
-    nif: "5409876543",
+    nif: "005409876LA003",
     email: "eventos@talatonatech.ao",
     phone: "+244 222 780 900",
     address: "Via S8, Condomínio Dolce Vita",
@@ -61,7 +61,7 @@ export const initialClients: Client[] = [
   {
     id: "cli_3",
     name: "Kalandula Agroindústria SA",
-    nif: "5443210987",
+    nif: "005443210MA075",
     email: "geral@kalandula.ao",
     phone: "+244 251 220 111",
     address: "Estrada de Cangandala Km 4",
@@ -86,7 +86,7 @@ export const initialSuppliers: Supplier[] = [
   {
     id: "sup_1",
     name: "Decorações Diamante Luanda",
-    nif: "5401122334",
+    nif: "005401122LA001",
     category: "Decoração",
     email: "contato@decoradiamante.ao",
     phone: "+244 923 111 222",
@@ -97,7 +97,7 @@ export const initialSuppliers: Supplier[] = [
   {
     id: "sup_2",
     name: "Buffet Kilamba & Sabores",
-    nif: "5429988776",
+    nif: "005429988LA045",
     category: "Catering",
     email: "geral@kilambasabores.ao",
     phone: "+244 912 888 777",
@@ -108,7 +108,7 @@ export const initialSuppliers: Supplier[] = [
   {
     id: "sup_3",
     name: "Som & Luz Quatro Estações",
-    nif: "5405544332",
+    nif: "005405544LA022",
     category: "Som & Luz",
     email: "suporte@quatroestacoes.ao",
     phone: "+244 934 555 444",
@@ -119,7 +119,7 @@ export const initialSuppliers: Supplier[] = [
   {
     id: "sup_4",
     name: "Segurança de Elite Angola Lda",
-    nif: "5411226655",
+    nif: "005411226LA099",
     category: "Segurança",
     email: "seguranca@eliteangola.ao",
     phone: "+244 222 400 300",
@@ -130,7 +130,7 @@ export const initialSuppliers: Supplier[] = [
   {
     id: "sup_5",
     name: "Estúdio FotoGlow Huambo",
-    nif: "5409513570",
+    nif: "005409513HA070",
     category: "Fotografia & Vídeo",
     email: "huambo@fotoglow.ao",
     phone: "+244 923 777 888",

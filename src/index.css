@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+@theme {
+  --color-slate-50: var(--theme-slate-50);
+  --color-slate-100: var(--theme-slate-100);
+  --color-slate-150: var(--theme-slate-150);
+  --color-slate-200: var(--theme-slate-200);
+  --color-slate-250: var(--theme-slate-250);
+  --color-slate-300: var(--theme-slate-300);
+  --color-slate-350: var(--theme-slate-350);
+  --color-slate-400: var(--theme-slate-400);
+  --color-slate-450: var(--theme-slate-450);
+  --color-slate-500: var(--theme-slate-500);
+  --color-slate-550: var(--theme-slate-550);
+  --color-slate-600: var(--theme-slate-600);
+  --color-slate-650: var(--theme-slate-650);
+  --color-slate-700: var(--theme-slate-700);
+  --color-slate-750: var(--theme-slate-750);
+  --color-slate-800: var(--theme-slate-800);
+  --color-slate-850: var(--theme-slate-850);
+  --color-slate-900: var(--theme-slate-900);
+  --color-slate-950: var(--theme-slate-950);
+}
+
+:root {
+  --theme-slate-50: #f8fafc;
+  --theme-slate-100: #f1f5f9;
+  --theme-slate-150: #e2e8f0;
+  --theme-slate-200: #e2e8f0;
+  --theme-slate-250: #cbd5e1;
+  --theme-slate-300: #cbd5e1;
+  --theme-slate-350: #94a3b8;
+  --theme-slate-400: #94a3b8;
+  --theme-slate-450: #64748b;
+  --theme-slate-500: #64748b;
+  --theme-slate-550: #475569;
+  --theme-slate-600: #475569;
+  --theme-slate-650: #334155;
+  --theme-slate-700: #334155;
+  --theme-slate-750: #1e293b;
+  --theme-slate-800: #1e293b;
+  --theme-slate-850: #0f172a;
+  --theme-slate-900: #0f172a;
+  --theme-slate-950: #020617;
+}
+
+html.light {
+  --theme-slate-950: #f8fafc; /* Screen background: crisp clean off-white */
+  --theme-slate-900: #ffffff; /* Primary layout containers, cards, headers */
+  --theme-slate-850: #f1f5f9; /* Secondary panels, details, disabled items */
+  --theme-slate-800: #e2e8f0; /* Borders, subtle boundaries */
+  --theme-slate-750: #cbd5e1; /* Secondary active border weights */
+  --theme-slate-700: #94a3b8; /* Input borders, secondary UI indicators */
+  --theme-slate-650: #64748b; /* Medium caption text, muted states */
+  --theme-slate-600: #475569; /* Sub-headings, medium-dark copy */
+  --theme-slate-550: #334155; /* Section labels, descriptors */
+  --theme-slate-500: #1e293b; /* General body copy, highly legible */
+  --theme-slate-450: #1e293b; /* Readable text tags */
+  --theme-slate-400: #0f172a; /* Heavy contrast bold components */
+  --theme-slate-350: #0f172a; 
+  --theme-slate-300: #020617; /* Lead titles and primary headings */
+  --theme-slate-250: #020617;
+  --theme-slate-200: #000000; /* Pure black anchors and high-emphasis labels */
+  --theme-slate-150: #000000;
+  --theme-slate-100: #000000;
+  --theme-slate-50:  #000000;
+}

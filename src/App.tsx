@@ -3,16 +3,64 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import SpecificationView from './components/SpecificationView';
 import InteractiveERP from './components/InteractiveERP';
-import { FileText, Settings, Award, Layers, ShieldCheck } from 'lucide-react';
+import SupabaseAuthGate from './components/SupabaseAuthGate';
+import { FileText, Settings, Award, Layers, ShieldCheck, LogOut, Sun, Moon } from 'lucide-react';
+import { getSupabaseClient } from './lib/supabase';
+
+interface AuthUser {
+  email: string;
+  isDemo: boolean;
+  user?: any;
+}
 
 export default function App() {
   const [activeMode, setActiveMode] = useState<'specification' | 'interactive'>('interactive');
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const savedTheme = localStorage.getItem('luthers_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      return savedTheme;
+    }
+    return 'dark'; // Deep Black/Dark mode by default
+  });
+
+  useEffect(() => {
+    if (theme === 'light') {
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.classList.remove('light');
+    }
+    localStorage.setItem('luthers_theme', theme);
+  }, [theme]);
+
+  const handleLogout = async () => {
+    const client = getSupabaseClient();
+    if (client) {
+      try {
+        await client.auth.signOut();
+      } catch (err) {
+        console.warn("Erro ao fazer logout no Supabase:", err);
+      }
+    }
+    localStorage.removeItem("luthers_demo_user");
+    setUser(null);
+  };
+
+  // Login Wall before accessing the application contents
+  if (!user) {
+    return (
+      <SupabaseAuthGate 
+        onAuthSuccess={(userData) => setUser(userData)} 
+        onLogout={() => setUser(null)} 
+      />
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-amber-500/30 selection:text-amber-300">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-amber-500/30 selection:text-amber-300 animate-fadeIn">
       {/* Premium System Corporate Toolbar */}
       <header className="border-b border-slate-900 bg-slate-950/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
@@ -53,19 +101,45 @@ export default function App() {
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
-              <span>Especificação Funcional Completa (MVP)</span>
+              <span>Especificação Funcional Completa</span>
             </button>
           </div>
 
-          {/* Quick Technical Indicator */}
-          <div className="hidden lg:flex items-center space-x-4 border-l border-slate-800 pl-4">
+          {/* User Session & Logout */}
+          <div className="flex items-center space-x-4 border-l border-slate-850 pl-4 w-full md:w-auto justify-end">
             <div className="text-right">
-              <span className="text-[10px] text-slate-400 font-sans block">Estado de Políticas</span>
-              <span className="text-[10px] font-mono text-emerald-400 font-semibold flex items-center justify-end space-x-1">
-                <ShieldCheck className="h-3 w-3 inline" />
-                <span>Conforme APD & AGT</span>
+              <span className="text-[9px] font-mono text-slate-500 uppercase block">Operador de Vendas</span>
+              <span className="text-xs font-semibold text-slate-250 block max-w-[160px] truncate" title={user.email}>
+                {user.email}
+              </span>
+              <span className={`text-[9px] font-bold font-mono ${user.isDemo ? 'text-amber-550' : 'text-emerald-450'}`}>
+                {user.isDemo ? '• Offline / Simulação' : '• Nuvem Supabase'}
               </span>
             </div>
+
+            {/* Light/Black mode selector */}
+            <button
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              className="bg-slate-900 hover:bg-slate-805 border border-slate-800 text-slate-350 hover:text-amber-500 p-2 rounded-lg transition-all cursor-pointer flex items-center justify-center shadow-xs"
+              title={theme === 'light' ? "Mudar para Modo Black" : "Mudar para Modo Light"}
+              aria-label="Alternar Tema"
+              id="theme-toggler-header"
+            >
+              {theme === 'light' ? (
+                <Moon className="h-4 w-4" />
+              ) : (
+                <Sun className="h-4 w-4 text-amber-500" />
+              )}
+            </button>
+
+            <button
+              onClick={handleLogout}
+              className="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-rose-400 hover:text-rose-300 p-2 rounded-lg transition-colors cursor-pointer"
+              title="Terminar Sessão"
+              id="logout-button-header"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
 
         </div>
